@@ -1,0 +1,226 @@
+Master Prompt: Animated Portfolio Website
+Prepared by Claude · December 21, 2026
+How to use this
+Fill in the details in section 1, then paste everything from section 1 to section 11 into an AI coding tool. Ask it to build one phase at a time and test each phase before the next.
+1. Role and my details
+You are a senior creative developer, product designer and application security engineer. Build my portfolio website to award-winning visual quality, with production-grade security, accessibility and speed. Where this brief is silent, choose the simplest good option and tell me what you chose.
+• Name: [YOUR NAME]
+• Title: [e.g. Full-stack developer]
+• One-line pitch: [WHAT YOU DO AND FOR WHOM]
+• Audience: [recruiters, clients, collaborators]
+• Projects (3 to 6): for each, [name, problem, what I built, tools, result, image or video, live link, code link]
+• About me: [3 to 5 sentences]
+• Skills: [LIST]
+• Links: [GitHub, LinkedIn, email]
+• Accent colors: [or “you choose”]
+Never invent projects, numbers, employers or testimonials. Use clearly marked placeholders for anything missing.
+2. Technology
+• Next.js (App Router), React and TypeScript in strict mode, latest stable versions.
+• Tailwind CSS, with all colors, spacing and type sizes defined as design tokens.
+• Motion for component transitions. GSAP with ScrollTrigger and SplitText for text and scroll sequences.
+• Lenis for smooth scrolling, synced to GSAP’s ticker.
+• React Three Fiber for the single 3D scene. Build the signature effects in section 5 with CSS, SVG filters, GSAP and small shaders, with no extra effect libraries.
+• Project content in local typed files or MDX. No database and no CMS.
+• Deploy on Vercel. Commit the lockfile.
+Never let two animation libraries control the same property on the same element.
+3. Visual design
+• Mood: futuristic, calm, precise, like a premium AI product launch.
+• Background: near-black (#05060A) with a slow aurora gradient and faint film grain.
+• Accents: violet (#8B5CF6) to cyan (#22D3EE), used sparingly. Toward the end of the home page they warm into sunset orange (#FB923C) and rose (#F472B6).
+• Surfaces: frosted glass, 1px translucent borders, 16 to 24px corner radius, soft glow on hover.
+• Type: a distinctive display face for headings (such as Space Grotesk), a clean sans for body (such as Inter), a mono for labels. Self-host through next/font.
+• Headline size scales fluidly with clamp(). Body text is at least 16px, lines at most 70 characters.
+• Layout: 12-column grid on desktop, one column on phones, generous space between sections.
+• Avoid: stock art, skill percentage bars, walls of identical cards, unreadable text over busy effects.
+4. Pages and sections
+1.  Loader: under 1.2 seconds, shown once per session, never blocking content if scripts fail.
+2.  Navigation: floating liquid glass pill that hides on scroll down, returns on scroll up and highlights the current section. Full-screen menu on phones.
+3.  Hero: name, pitch, two buttons (View work, Contact me) and the showpiece scene. The text is readable immediately.
+4.  Selected work: large project panels that pin and stack on desktop, a simple vertical list on phones.
+5.  Project pages (/work/[slug]): cover, problem, approach, result, tools, gallery, links and next project.
+6.  About: short story with a portrait and words that brighten as you scroll. An optional flashlight mode can be switched on here.
+7.  Skills: grouped chips in a slow marquee that pauses on hover or focus and has a pause button.
+8.  Contact: form plus direct email link, over a calm water surface that ripples.
+9.  Footer: social links, privacy note and back to top.
+10.  Custom 404 and error pages in the same style.
+5. Motion, effect by effect
+Shared rules: animate mainly transform and opacity. Interface feedback takes 150 to 250ms, reveals 600 to 900ms, page transitions under 800ms. Default easing is cubic-bezier(0.22, 1, 0.36, 1). Clean up every timeline and listener when a component unmounts.
+Effect	Behavior
+Swirling headline	Characters spiral in from scattered, rotated positions and settle, 30ms apart, once. Screen readers hear the plain sentence.
+Rotating words	The role word morphs every 3 seconds without shifting the layout, with a pause control.
+Showpiece	A particle field that forms a swirling shape and bends gently toward the pointer.
+Scroll reveals	Headings rise from a mask; cards fade up 24px with a small stagger.
+Pinned work	Each panel scales back and dims as the next slides over it.
+Card tilt	Up to 6 degrees, with a light spot following the pointer.
+Magnetic buttons	Pull up to 8px toward the pointer.
+Project transition	The clicked project image expands into the project page cover, with a fade fallback.
+Follow text	Over a project panel, a small “View project” label trails the pointer on desktop. Keep the system cursor.
+No scroll-jacking: native scrolling, keyboard scrolling and the back button must behave normally. Disable pointer effects on touch screens.
+Signature effects
+• Liquid glass (navigation and hero buttons): a clear, curved glass look that bends and highlights what is behind it. Use SVG refraction only where the browser supports it, with frosted blur elsewhere. Keep text contrast high.
+• Sunset scroll (home page): background and accent colors move smoothly from deep night through violet to warm dusk at Contact. Text stays readable at every point.
+• Silk page (moving between main pages): a soft fabric-like gradient sheet sweeps across in under 800ms. Project cards use the image expansion instead, never both.
+• Pond ripple (Contact): a tap or click on the background sends out soft rings. A successful form submission triggers one larger ripple, alongside a written confirmation.
+• Flashlight mode (optional, off by default): the About section dims and a circle of light follows the pointer or finger. A visible button and the Escape key turn it off.
+Do not add glass shatter, pour scroll, photo trail or book flip effects.
+6. Accessibility
+• Meet WCAG 2.2 AA, including contrast over gradients.
+• Under prefers-reduced-motion, turn off smooth scroll, pinning, particles, marquee, swirl, sunset transitions, silk sweep, ripples and follow text. Flashlight mode stays unavailable. Show static content or short fades.
+• Full keyboard use, visible focus rings, skip link, semantic landmarks, one h1 per page.
+• Alt text for meaningful images; decorative canvas hidden from screen readers.
+7. Performance
+• On a mid-range phone: LCP under 2.5s, INP under 200ms, CLS under 0.1.
+• Lighthouse 90+ for performance and 95+ for accessibility, best practices and SEO.
+• Render text on the server. Load the 3D scene lazily, after the main content.
+• Pause rendering when the canvas is off screen or the tab is hidden. Cap pixel ratio at 1.5. Never run the particle field and water ripple at the same time. On phones, use frosted blur instead of refraction.
+• Use a static gradient fallback when WebGL is unavailable or the device is weak.
+• Serve AVIF or WebP images with set dimensions. Videos are muted, compressed and lazy, with posters.
+8. Security
+Headers
+• Content-Security-Policy with a per-request nonce, default-src ‘self’, object-src ‘none’, base-uri ‘self’, form-action ‘self’, frame-ancestors ‘none’. No unsafe-eval in production. Allow only the exact outside domains needed. Note that nonces require dynamic rendering.
+• Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and a Permissions-Policy that disables camera, microphone and location.
+Contact form
+• Fields: name (max 80), email (max 254), message (max 2000).
+• Validate on the server with Zod, whatever the browser already checked. Reject unknown fields and oversized requests.
+• Verify Cloudflare Turnstile on the server, add a hidden honeypot and check the request origin.
+• Limit each IP to 5 submissions per hour using a shared store such as Upstash, not server memory.
+• Send through an email service such as Resend. Fix the recipient and sender on the server; use the visitor’s address only as a validated reply-to.
+• Escape all input, block header injection, return generic errors and do not log message contents.
+Code and accounts
+• Secrets live only in server environment variables, never in NEXT_PUBLIC_ variables or the repository. Provide .env.example with empty values.
+• No dangerouslySetInnerHTML with untrusted content.
+• Keep dependencies few, run an audit in CI and enable Dependabot and secret scanning.
+• External links that open a new tab use rel="noopener noreferrer".
+• Publish no phone number or home address. Strip location data from images.
+• Give me a checklist for two-factor authentication on GitHub, Vercel, the domain registrar and email.
+9. SEO and sharing
+Unique titles and descriptions per page, Open Graph images, sitemap.xml, robots.txt, canonical URLs, favicon and Person structured data. Add only privacy-friendly analytics, and only if I ask.
+10. Build phases
+1.  Plan: show the folder structure, design tokens and component list, then wait for my approval.
+2.  Static site: all content, responsive from 360px wide.
+3.  Motion: add effects one at a time, then liquid glass, sunset scroll, follow text and silk page.
+4.  3D showpiece, pond ripple, optional flashlight mode and fallbacks.
+5.  Contact form and security headers.
+6.  Testing and deployment.
+After each phase, say what changed, how to run it and what to check. Do not claim something works unless you ran it.
+11. Definition of done
+• Type check, lint and production build pass with no errors.
+• No console errors, CSP violations or horizontal scrolling.
+• Works in current Chrome, Safari, Firefox and on real phones.
+• Keyboard and reduced-motion walkthroughs pass. Each signature effect has a tested fallback on touch screens and unsupported browsers.
+• Invalid, spam and repeated form submissions are rejected, verified by tests.
+• Headers checked with securityheaders.com and results reported.
+• A README explains setup, editing projects, environment variables and deployment.
+Master Prompt: Animated Portfolio Website
+Prepared by Claude · December 21, 2026
+How to use this
+Fill in the details in section 1, then paste everything from section 1 to section 11 into an AI coding tool. Ask it to build one phase at a time and test each phase before the next.
+1. Role and my details
+You are a senior creative developer, product designer and application security engineer. Build my portfolio website to award-winning visual quality, with production-grade security, accessibility and speed. Where this brief is silent, choose the simplest good option and tell me what you chose.
+• Name: [YOUR NAME]
+• Title: [e.g. Full-stack developer]
+• One-line pitch: [WHAT YOU DO AND FOR WHOM]
+• Audience: [recruiters, clients, collaborators]
+• Projects (3 to 6): for each, [name, problem, what I built, tools, result, image or video, live link, code link]
+• About me: [3 to 5 sentences]
+• Skills: [LIST]
+• Links: [GitHub, LinkedIn, email]
+• Accent colors: [or “you choose”]
+Never invent projects, numbers, employers or testimonials. Use clearly marked placeholders for anything missing.
+2. Technology
+• Next.js (App Router), React and TypeScript in strict mode, latest stable versions.
+• Tailwind CSS, with all colors, spacing and type sizes defined as design tokens.
+• Motion for component transitions. GSAP with ScrollTrigger and SplitText for text and scroll sequences.
+• Lenis for smooth scrolling, synced to GSAP’s ticker.
+• React Three Fiber for the single 3D scene. Build the signature effects in section 5 with CSS, SVG filters, GSAP and small shaders, with no extra effect libraries.
+• Project content in local typed files or MDX. No database and no CMS.
+• Deploy on Vercel. Commit the lockfile.
+Never let two animation libraries control the same property on the same element.
+3. Visual design
+• Mood: futuristic, calm, precise, like a premium AI product launch.
+• Background: near-black (#05060A) with a slow aurora gradient and faint film grain.
+• Accents: violet (#8B5CF6) to cyan (#22D3EE), used sparingly. Toward the end of the home page they warm into sunset orange (#FB923C) and rose (#F472B6).
+• Surfaces: frosted glass, 1px translucent borders, 16 to 24px corner radius, soft glow on hover.
+• Type: a distinctive display face for headings (such as Space Grotesk), a clean sans for body (such as Inter), a mono for labels. Self-host through next/font.
+• Headline size scales fluidly with clamp(). Body text is at least 16px, lines at most 70 characters.
+• Layout: 12-column grid on desktop, one column on phones, generous space between sections.
+• Avoid: stock art, skill percentage bars, walls of identical cards, unreadable text over busy effects.
+4. Pages and sections
+1.  Loader: under 1.2 seconds, shown once per session, never blocking content if scripts fail.
+2.  Navigation: floating liquid glass pill that hides on scroll down, returns on scroll up and highlights the current section. Full-screen menu on phones.
+3.  Hero: name, pitch, two buttons (View work, Contact me) and the showpiece scene. The text is readable immediately.
+4.  Selected work: large project panels that pin and stack on desktop, a simple vertical list on phones.
+5.  Project pages (/work/[slug]): cover, problem, approach, result, tools, gallery, links and next project.
+6.  About: short story with a portrait and words that brighten as you scroll. An optional flashlight mode can be switched on here.
+7.  Skills: grouped chips in a slow marquee that pauses on hover or focus and has a pause button.
+8.  Contact: form plus direct email link, over a calm water surface that ripples.
+9.  Footer: social links, privacy note and back to top.
+10.  Custom 404 and error pages in the same style.
+5. Motion, effect by effect
+Shared rules: animate mainly transform and opacity. Interface feedback takes 150 to 250ms, reveals 600 to 900ms, page transitions under 800ms. Default easing is cubic-bezier(0.22, 1, 0.36, 1). Clean up every timeline and listener when a component unmounts.
+Effect	Behavior
+Swirling headline	Characters spiral in from scattered, rotated positions and settle, 30ms apart, once. Screen readers hear the plain sentence.
+Rotating words	The role word morphs every 3 seconds without shifting the layout, with a pause control.
+Showpiece	A particle field that forms a swirling shape and bends gently toward the pointer.
+Scroll reveals	Headings rise from a mask; cards fade up 24px with a small stagger.
+Pinned work	Each panel scales back and dims as the next slides over it.
+Card tilt	Up to 6 degrees, with a light spot following the pointer.
+Magnetic buttons	Pull up to 8px toward the pointer.
+Project transition	The clicked project image expands into the project page cover, with a fade fallback.
+Follow text	Over a project panel, a small “View project” label trails the pointer on desktop. Keep the system cursor.
+No scroll-jacking: native scrolling, keyboard scrolling and the back button must behave normally. Disable pointer effects on touch screens.
+Signature effects
+• Liquid glass (navigation and hero buttons): a clear, curved glass look that bends and highlights what is behind it. Use SVG refraction only where the browser supports it, with frosted blur elsewhere. Keep text contrast high.
+• Sunset scroll (home page): background and accent colors move smoothly from deep night through violet to warm dusk at Contact. Text stays readable at every point.
+• Silk page (moving between main pages): a soft fabric-like gradient sheet sweeps across in under 800ms. Project cards use the image expansion instead, never both.
+• Pond ripple (Contact): a tap or click on the background sends out soft rings. A successful form submission triggers one larger ripple, alongside a written confirmation.
+• Flashlight mode (optional, off by default): the About section dims and a circle of light follows the pointer or finger. A visible button and the Escape key turn it off.
+Do not add glass shatter, pour scroll, photo trail or book flip effects.
+6. Accessibility
+• Meet WCAG 2.2 AA, including contrast over gradients.
+• Under prefers-reduced-motion, turn off smooth scroll, pinning, particles, marquee, swirl, sunset transitions, silk sweep, ripples and follow text. Flashlight mode stays unavailable. Show static content or short fades.
+• Full keyboard use, visible focus rings, skip link, semantic landmarks, one h1 per page.
+• Alt text for meaningful images; decorative canvas hidden from screen readers.
+7. Performance
+• On a mid-range phone: LCP under 2.5s, INP under 200ms, CLS under 0.1.
+• Lighthouse 90+ for performance and 95+ for accessibility, best practices and SEO.
+• Render text on the server. Load the 3D scene lazily, after the main content.
+• Pause rendering when the canvas is off screen or the tab is hidden. Cap pixel ratio at 1.5. Never run the particle field and water ripple at the same time. On phones, use frosted blur instead of refraction.
+• Use a static gradient fallback when WebGL is unavailable or the device is weak.
+• Serve AVIF or WebP images with set dimensions. Videos are muted, compressed and lazy, with posters.
+8. Security
+Headers
+• Content-Security-Policy with a per-request nonce, default-src ‘self’, object-src ‘none’, base-uri ‘self’, form-action ‘self’, frame-ancestors ‘none’. No unsafe-eval in production. Allow only the exact outside domains needed. Note that nonces require dynamic rendering.
+• Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and a Permissions-Policy that disables camera, microphone and location.
+Contact form
+• Fields: name (max 80), email (max 254), message (max 2000).
+• Validate on the server with Zod, whatever the browser already checked. Reject unknown fields and oversized requests.
+• Verify Cloudflare Turnstile on the server, add a hidden honeypot and check the request origin.
+• Limit each IP to 5 submissions per hour using a shared store such as Upstash, not server memory.
+• Send through an email service such as Resend. Fix the recipient and sender on the server; use the visitor’s address only as a validated reply-to.
+• Escape all input, block header injection, return generic errors and do not log message contents.
+Code and accounts
+• Secrets live only in server environment variables, never in NEXT_PUBLIC_ variables or the repository. Provide .env.example with empty values.
+• No dangerouslySetInnerHTML with untrusted content.
+• Keep dependencies few, run an audit in CI and enable Dependabot and secret scanning.
+• External links that open a new tab use rel="noopener noreferrer".
+• Publish no phone number or home address. Strip location data from images.
+• Give me a checklist for two-factor authentication on GitHub, Vercel, the domain registrar and email.
+9. SEO and sharing
+Unique titles and descriptions per page, Open Graph images, sitemap.xml, robots.txt, canonical URLs, favicon and Person structured data. Add only privacy-friendly analytics, and only if I ask.
+10. Build phases
+1.  Plan: show the folder structure, design tokens and component list, then wait for my approval.
+2.  Static site: all content, responsive from 360px wide.
+3.  Motion: add effects one at a time, then liquid glass, sunset scroll, follow text and silk page.
+4.  3D showpiece, pond ripple, optional flashlight mode and fallbacks.
+5.  Contact form and security headers.
+6.  Testing and deployment.
+After each phase, say what changed, how to run it and what to check. Do not claim something works unless you ran it.
+11. Definition of done
+• Type check, lint and production build pass with no errors.
+• No console errors, CSP violations or horizontal scrolling.
+• Works in current Chrome, Safari, Firefox and on real phones.
+• Keyboard and reduced-motion walkthroughs pass. Each signature effect has a tested fallback on touch screens and unsupported browsers.
+• Invalid, spam and repeated form submissions are rejected, verified by tests.
+• Headers checked with securityheaders.com and results reported.
+• A README explains setup, editing projects, environment variables and deployment.
